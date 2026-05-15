@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Js Clock Project</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background-color: #282c34;
+        color: #ffffff;
+        font-family: "Arial", Arial, Helvetica, sans-serif;
+      }
+
+      .abc {
+        position: absolute;
+        top: 20px;
+        align-items: center;
+        font-size: 48px;
+        padding: 250px 80px;
+        justify-content: center;
+        color: #61dafb;
+      }
+
+      .clock-container {
+        position: relative;
+        padding: 20px 40px;
+        border-radius: 20px;
+        overflow: hidden;
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Rotating Gradient Border */
+      .clock-container::before {
+        content: "";
+        /* content pseudo element ka “janam” karata hai,
+        Yaha actual text nahi chahiye tha.
+        Bas ek extra animated layer chahiye thi.Isliye empty string use ki.
+         */
+        position: absolute;
+        /* Taaki pseudo element exact container ke upar fit ho sake.*/
+        inset: -4px;
+        /* Ek hi line mein charo dishaon ki positioning ho jati hai. */
+
+        /* linear-gradient->  Straight direction. and
+         conic-gradient-> Circle me rotate hota hai.*/
+        background: conic-gradient(
+          #ff6b6b,
+          #feca57,
+          #48dbfb,
+          #1dd1a1,
+          #5f27cd,
+          #ff6b6b
+        );
+
+        border-radius: 20px;
+        /* Pseudo element bhi rounded hona chahiye. */
+        animation: rotate 3s linear infinite;
+        z-index: 0;
+        /* z-index-> Layer order control karta hai. */
+      }
+
+      /* ::after-> Inner Background */
+      .clock-container::after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        /* Inside gap create karta hai.*/
+        background: #282c34;
+        /* background:-> Animated gradient ko cover karta hai.
+        Sirf edges visible rehti hain. */
+        border-radius: 16px;
+        z-index: 1;
+      }
+
+      .clock {
+        position: relative;
+        z-index: 2;
+        color: white;
+        font-size: 48px;
+        font-weight: bold;
+      }
+
+      /* @keyframes rotate 
+      Animation define karte hain. */
+      @keyframes rotate {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+
+    <!-- ::before uses (pseudo-elements->::before and ::after) to create extra layers without adding more HTML elements.
+        .> animated borders
+        .> overlays
+        .> shine effect
+        .> custom background
+        .> hover animations   
+    -->
+  </head>
+
+  <body>
+    <div>
+      <h1 class="abc">Clock ⏱️</h1>
+    </div>
+
+    <div class="clock-container">
+      <h1 class="clock">00:00:00</h1>
+    </div>
+    <audio src="./tic-tic2.mp3" preload="auto" id="sound"></audio>
+
+    <script>
+      setInterval(() => {
+        const clock = document.querySelector(".clock");
+        const sound = document.getElementById("sound");
+        const time = new Date();
+        const options = {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        };
+
+        clock.textContent = time.toLocaleTimeString("en-US", options);
+        sound.play();
+
+        const seconds = time.getSeconds();
+
+        if (seconds === 0) {
+          sound.play();
+        } else {
+          sound.pause();
+          sound.currentTime = 0;
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
